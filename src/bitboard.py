@@ -27,7 +27,7 @@ class Bitboard:
         return Bitboard(self.data >> 8)
     
     def shift_south(self):
-        return Bitboard(self.data << 8)
+        return Bitboard((self.data << 8) & self.BIT_MASK)
     
     def shift_east(self):
         return Bitboard((self.data << 1) & 0xFEFEFEFEFEFEFEFE)    

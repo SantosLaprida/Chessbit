@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+from core import Color, PieceType, Squares
+
 
 @dataclass(frozen=True)
 class Fen:
@@ -24,12 +26,12 @@ class Fen:
             placement=placement,
             side_to_move=Color.WHITE if side == "w" else Color.BLACK,
             castling=castling,
-            en_passant=None if ep == "-" else square_from_name(ep),
+            en_passant=None if ep == "-" else Squares.to_index(ep),
             halfmove_clock=int(half),
             fullmove_number=int(full),
         )
 
     def __str__(self) -> str:
-        ep = "-" if self.en_passant is None else square_name(self.en_passant)
+        ep = "-" if self.en_passant is None else Squares.to_name(self.en_passant)
         return (f"{self.placement} {self.side_to_move!s} {self.castling} "
                 f"{ep} {self.halfmove_clock} {self.fullmove_number}")
